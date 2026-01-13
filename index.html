@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+  <head>
+    <title>Public Policy Modelling</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="William Godfred Cantah (Ph.D)" />
+    <meta name="date" content="2026-01-13" />
+    <script src="libs/header-attrs-2.30/header-attrs.js"></script>
+    <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
+    <link href="libs/panelset-0.3.0/panelset.css" rel="stylesheet" />
+    <script src="libs/panelset-0.3.0/panelset.js"></script>
+    <link rel="stylesheet" href="css/style2_ucc_embedded.css" type="text/css" />
+    <link rel="stylesheet" href="css/rutgers-fonts.css" type="text/css" />
+  </head>
+  <body>
+    <textarea id="source">
+
+
+
+
+
+
+
+class: title-slide, middle
+background-image: url(fig/pg.png)
+background-position:center
+background-size: contain
+
+# **Public Policy Modelling**
+### Lecture Notes 2025
+### 
+
+.directorate[
+William Godfred Cantah (Ph.D) &lt;br&gt;
+Department of Data Science and Economic Policy &lt;br&gt;
+School of Economics, UCC
+]
+
+
+---
+layout: true
+background-image: url(fig/pg.png)
+background-size: contain
+background-position: center
+
+
+---
+layout: true
+background-image: url(fig/pg.png)
+background-size: contain
+background-position: center
+---
+---
+class: inverse center middle
+
+# &lt;p style="font-size:60px; font-weight:bold"&gt;Course Outline
+
+---
+
+layout: true
+background-image: url(fig/pg.png)
+background-size: contain
+background-position: center
+---
+
+# Week by Week Course Outline
+------
+
+&lt;div style= "font-size: 23px;"&gt;
+
+.pull-left[
+
+- Week 1 – Policy Modelling Foundations, Appraisal and Reproducibility
+
+- Week 2 – Causal Design I: Modern DiD for Policy
+
+- Week 3 – Causal Design II: Synthetic controls &amp; Matrix completion
+
+- Week 4 – ML for Public Policy I: Prediction for Targeting &amp; Triage
+
+- Week 5 — ML for public policy II: causal ML &amp; policy learning
+
+- Week 6 — Cost–Benefit, distributional &amp; wellbeing analysis
+]
+
+.pull-right[
+- Week 7 — System Dynamics I: Stocks, Flows, Feedback &amp; ODE Modeling
+
+- Week 8 — System Dynamics II: Uncertainty, Sensitivity &amp; Policy Coupling
+
+- Week 9 — Microsimulation for Distributional Policy (Static &amp; Nowcasting)
+
+- Week 10 — Optimization for Public Decisions (LP/MIP) &amp; MCDA
+
+- Week 11 — Complex Systems Extensions: Spatial &amp; Agent-Based Perspectives
+
+- Week 12 — Capstone &amp; Communication (OPA-compliant)
+]
+
+---
+class: inverse center middle
+
+# &lt;p style="font-size:60px; font-weight:bold"&gt;Policy Modeling Foundations, Appraisal and Reproducibility
+
+---
+# Introduction to Publci Policy Modelling
+
+&lt;div style= "font-size: 25px;"&gt;
+
+--
+
+- .my-coral[**Public Policy Modelling**] is an academic and empirical analytical approach that uses various theories, quantitative and qualitative models, and techniques to design, evaluate, forecast, and analyze the potential causes and effects of a given public policy on society. 
+
+--
+
+-  It is a method for providing a scientific basis for decision-making in government and other public institutions.
+
+--
+
+- The primary goal of public policy modelling is to provide policymakers with the tools to 
+&lt;div style= "font-size: 18px;"&gt;
+  - Identify and define problems by understanding their root causes and potential magnitude.
+  
+  - Formulate and design alternative policy options to address specific public issues.
+  
+  - Evaluate potential outcomes of different policies, often using methods like cost-benefit analysis, to select the most efficient option for "maximum social gain".
+  
+  - Simulate and forecast how policies might perform under various future conditions.
+
+- In all the objective of public policy modelling is to provide evidence-based insights and recommendations to inform their decisions and improve the effectiveness of public policies.
+
+
+---
+# Introduction to Publci Policy Modelling
+
+&lt;div style= "font-size: 25px;"&gt;
+
+--
+
+.center[&lt;img src="img/approaches.png" width="100%"/&gt;]
+
+
+---
+# Introduction to Publci Policy Modelling
+
+&lt;div style= "font-size: 25px;"&gt;
+
+--
+
+.center[&lt;img src="img/keycharac.png" width="100%"/&gt;]
+
+
+---
+# Policy Cycle and Stages
+&lt;div style= "font-size: 24px;"&gt;
+
+--
+
+- The policy cycle is a theoretical framework that describes the stages through which public policies are developed, implemented, and evaluated. 
+
+--
+
+- It provides a structured approach to understanding how policies are created and how they evolve over time. The policy cycle typically consists of the following stages:
+
+--
+
+.center[&lt;img src="img/policycyc.png" width="60%"/&gt;]
+
+---
+# Policy Cycle and Stages
+&lt;div style= "font-size: 27px;"&gt;
+
+--
+
+- Treat stages as overlapping activities, where evidence, uncertainty, and stakeholder feedback reshape definitions of the problem and criteria for judging alternative interventions over time.
+
+--
+
+- The stages of the policy cycle are not always linear and may involve feedback loops, where insights from later stages can influence earlier ones. 
+
+--
+
+- Additionally, real-world policy-making can be complex and may not always follow this structured approach precisely.
+
+--
+
+- However, the policy cycle provides a useful framework for understanding the key components of the policy-making process and for analyzing how policies are developed and implemented in practice.
+
+--
+
+- Different policy analysis methods and research questions are appropriate for different stages of the cycle:
+
+---
+# Mapping Questions to Methods 
+&lt;div style= "font-size: 22px;"&gt;
+.panelset[
+.panel[
+.panel-name[Stage 1]
+
+- .my-coral[***Core Questions***]
+  - What market, government, or system failure exists; who is affected; where are the bottlenecks; how large is the problem; and what political-economy constraints or incentives shape feasible change over realistic horizons?
+
+- .my-coral[***Methods***]
+  - Stakeholder mapping, problem trees, institutional diagnostics, descriptive analytics, geospatial profiling, and rapid evidence assessments or systematic reviews to surface causes, magnitudes, heterogeneity, and gaps before jumping to solutions.
+
+- .my-coral[***Outputs***]
+  - A clear problem statement, baseline indicators, affected-population profiles, and an initial theory of change specifying assumptions and risks that can later be tested with monitoring and evaluation evidence.
+
+]
+
+.panel[
+.panel-name[Stage 2]
+
+- .my-coral[***Core Questions***]
+  - Which measurable outcomes are sought; what intermediate outputs are necessary; what mechanisms link activities to outcomes; and how will equity, inclusion, and distributional goals be tracked alongside efficiency and growth objectives?
+
+- .my-coral[***Methods***]
+  - Logic models and theories of change co-created with delivery partners; SMART indicators; distributional lenses; and early data architecture planning to ensure administrative systems can generate credible monitoring data.
+
+- .my-coral[***Outputs***]
+  - Agreed outcome metrics and milestones, a testable causal narrative, and a data plan that anticipates evaluation needs (e.g., identifier quality, cohorts, and potential comparison groups) to avoid later feasibility problems.
+
+
+]
+
+
+.panel[
+.panel-name[Stage 3]
+
+- .my-coral[***Core Questions***]
+  - What policy instruments or blends plausibly deliver outcomes; what are the costs, benefits, risks, and uncertainties; and how do options perform for different groups and places when budgets, capacity, and time are binding?
+
+- .my-coral[***Methods***]
+  - Cost–Benefit and Cost–Effectiveness Analysis; Multi‑Criteria Analysis for multi‑goal trade‑offs; distributional analysis and equity weighting; sensitivity and scenario analysis; and fiscal affordability and implementation-readiness checks.
+
+- .my-coral[***Outputs***]
+  - A short list of options with quantified impacts, distributional profiles, risk registers, and a recommended option justified by economic case, strategic fit, commercial feasibility, and management arrangements.
+
+
+]
+
+
+.panel[
+.panel-name[Stage 4]
+
+- .my-coral[***Core Questions***]
+  - Which option is preferred; what governance, procurement, and delivery chain are required; and which minimal viable pilots, safeguards, and performance incentives can de‑risk complex implementation in real service environments?
+
+- .my-coral[***Methods***]
+  - Implementation readiness assessments, delivery chain mapping, pilot and prototype testing, and risk management tools that specify triggers for adaptation when thresholds on time, cost, quality, or equity are breached.
+
+
+- .my-coral[***Outputs***]
+  - A business case or ministerial submission integrating the economic case with commercial, financial, and management arrangements, plus explicit learning objectives for pilots to inform later scale‑up or redesign.
+
+
+]
+
+
+.panel[
+.panel-name[Stage 5]
+
+- .my-coral[***Core Questions***]
+  - How will activities be sequenced; which organisations own which outputs; what capability gaps exist; and how will adaptive management, collaboration, and accountability be embedded in contracts, partnerships, and frontline operations?
+
+
+- .my-coral[***Methods***]
+  - Delivery plans with critical path analysis; service blueprints; process evaluation designs; and performance dashboards aligning administrative data pipelines, quality assurance, and clear escalation routes for emerging risks and constraints.
+
+
+- .my-coral[***Outputs***]
+  - an operational plan, defined roles and incentives, data‑sharing agreements, and feedback rituals that ensure continuous learning and timely course correction without losing sight of equity and outcome goals.
+
+
+]
+
+
+.panel[
+.panel-name[Stage 6]
+
+- .my-coral[***Core Questions***]
+  - What indicators best track implementation quality and early outcomes; what is the minimum viable dataset; and how can monitoring avoid perverse incentives while enabling rapid identification of delivery failure or unintended consequences?
+
+- .my-coral[***Methods***]
+  - Indicator frameworks linked to the theory of change; administrative data engineering and audits; milestone tracking; and simple statistical process control to flag anomalies that merit qualitative follow‑up or targeted deep dives.
+
+
+- .my-coral[***Outputs***]
+  - routine reports and dashboards with clear interpretation guidance, data quality checks, and governance processes that tie monitoring signals to structured management decisions and transparent public reporting where appropriate.
+
+
+]
+
+
+.panel[
+.panel-name[Stage 7]
+
+- .my-coral[***Core Questions***]
+  - What difference did the intervention make relative to a counterfactual; was it worth it; for whom did it work; under what conditions; and what should be scaled, modified, or stopped to improve impact and value for money?
+
+
+- .my-coral[***Methods***]
+  - Impact evaluations using randomised or quasi‑experimental designs (difference‑in‑differences, regression discontinuity, synthetic controls, instrumental variables), as well as realist, developmental, or theory‑based evaluations for complex systems.
+
+- .my-coral[***Outputs***]
+  - Credible estimates of effectiveness and distributional impacts, cost‑effectiveness or cost–benefit ratios, and actionable recommendations that feed back into policy redesign and the next appraisal cycle.
+
+
+]
+
+.panel[
+.panel-name[Feedback &amp; OPA]
+
+***Feedback, transparency, and Open Policy Analysis (OPA)***
+- .my-coral[***Core Questions***]
+  - How will findings, data, and code be shared to build trust, support scrutiny, and enable reuse; and how will institutions embed learning cycles so that future appraisals start from stronger, transparent baselines?
+
+
+
+- .my-coral[***Methods***]
+  - Open data and reproducible research practices (version‑controlled code, dynamic documents, and clear decision logs); pre‑analysis or evaluation registration where suitable; and replication packages enabling independent verification and improvement.
+
+
+- .my-coral[***Outputs***]
+  - Accessible public reports, cleaned and documented datasets, executable code, and governance arrangements that normalise transparency, protect privacy, and accelerate cumulative learning across ministries and delivery partners.
+
+
+]
+
+]
+
+---
+# Policy Cycle and Stages
+  &lt;div style= "font-size: 27px;"&gt;
+    
+--
+    
+.center[&lt;img src="img/pt.png" width="70%"/&gt;]
+
+
+---
+# Appraisal Vs Evaluation
+&lt;div style= "font-size: 27px;"&gt;
+
+.panelset[
+.panel[.panel-name[Appraisal]
+
+- .my-coral[***Appraisal***] compares feasible options before commitment, estimating costs, benefits, risks, and distributional impacts to recommend the option that best meets stated objectives. 
+
+- It is forward‑looking and supports the economic case within the five‑case business model.
+
+- It requires a clear baseline (business‑as‑usual), a transparent theory of change, and scenario/sensitivity analysis to characterise uncertainty, alongside deliverability, commercial, and financial considerations integrated into a coherent business case for decision‑makers.
+
+- Outputs include quantified Net Present Social Value or Benefit–Cost Ratios where monetisation is possible, and well‑reasoned qualitative assessments where monetisation is limited, ensuring traceable judgements and defensible choices within fiscal constraints.
+
+]
+.panel[.panel-name[Evaluation]
+
+- Evaluation judges an intervention’s performance against objectives and counterfactual outcomes, providing learning and accountability. It investigates effectiveness, mechanisms, and context, and informs whether to scale, modify, or stop policies, programmes, or projects.
+
+- Designs range from experimental and quasi‑experimental impact evaluations to realist, developmental, and process evaluations, chosen to answer causal, implementation, and improvement questions credibly given ethical, practical, and data constraints in complex systems.
+
+- Evaluation should be planned alongside appraisal: data architecture, indicators, identifiers, and feasible comparison groups are designed early so later studies are credible, cost‑efficient, and proportionate to the stakes and uncertainty faced by decision‑makers.
+
+
+]
+
+.panel[.panel-name[Complementarities &amp; Differences]
+
+- **.my-coral[Timing:]** appraisal precedes commitment and focuses on options and expected value; evaluation occurs during or after implementation and focuses on realised outcomes and mechanisms. Both share ROAMEF logic, with feedback looping into revised objectives and designs.
+
+- **.my-coral[Methods:]**  appraisal emphasises predictive modelling, scenarios, and valuation of expected costs and benefits; evaluation emphasises identification strategies and mixed methods to estimate causal effects and explain heterogeneity, spillovers, and implementation fidelity.
+
+- **.my-coral[Governance:]**  appraisal informs ministerial submissions and business cases; evaluation informs accountability to Parliament and the public, and improves future appraisals by updating parameter values, unit costs, and behavioural assumptions with observed evidence.
+
+]
+]
+
+---
+# Proportionality
+&lt;div style= "font-size: 26px;"&gt;
+
+--
+
+- The scale, depth, and complexity of appraisal and evaluation should be proportionate to the size of the investment, uncertainty, and potential distributional impacts.
+
+--
+
+- Small, low-risk interventions may require only light-touch appraisal and monitoring, while large, complex programmes with significant uncertainty and distributional consequences demand rigorous appraisal and comprehensive evaluation plans.
+
+--
+
+- Analytical depth, sampling, and design should scale with the decision’s materiality, irreversibility, distributional salience, novelty, and risk. Not every activity warrants a full impact evaluation; proportionate evidence avoids waste while protecting public value.
+
+--
+
+- A proportionate approach balances timeliness and rigour: light‑touch monitoring and theory‑based assessment may suit low‑risk pilots, whereas high‑stakes reforms warrant robust counterfactual designs, pre‑analysis plans, and extensive sensitivity and scenario analysis.
+
+
+--
+
+- Departments should publish proportionate evaluation plans, prioritising portfolios where uncertainty about effectiveness or heterogeneity risks large welfare losses, and where evidence can materially inform future spending rounds or statutory reviews.
+
+
+
+---
+# Operationalising Proportionality in Practice
+&lt;div style= "font-size: 30px;"&gt;
+
+--
+
+- Map questions to feasible methods, then check feasibility against cost, data readiness, and ethics. Use staged pilots with clear learning objectives, and adopt value‑of‑information thinking to decide whether additional data or design complexity is justified.
+
+--
+
+- Ensure QA and transparency are scaled to risk: version‑controlled code, reproducible workflows, data quality audits, and publishing evaluation strategies increase credibility without imposing unnecessary bureaucracy on routine or low‑risk activities.
+
+--
+
+- Embed triggers for adaptation in delivery contracts and governance, linking monitoring signals to pre‑specified actions and, where appropriate, to more detailed evaluation work when thresholds on outcomes, cost, timeliness, or equity are breached.
+
+---
+# Value for Money (VfM) 
+&lt;div style= "font-size: 30px;"&gt;
+
+--
+
+- Value for Money (VfM) is a principle used in public policy and project management to ensure that resources are used efficiently, effectively, and economically to achieve the desired outcomes.
+
+--
+
+- Value for Money is a balanced judgement about using public resources to best achieve policy objectives, considering costs, benefits, risks, and wider impacts. 
+
+--
+
+- It is not price‑minimisation but welfare‑maximisation subject to fiscal, legal, and ethical constraints.
+
+--
+
+- VfM assessment involves evaluating whether the benefits of a policy or project justify the costs incurred, taking into account factors such as quality, sustainability, and social value.
+
+--
+
+- The goal of VfM is to ensure that public funds are used in a way that maximises the positive impact on society while minimising waste and inefficiency.
+
+---
+# Value for Money (VfM) 
+&lt;div style= "font-size: 25px;"&gt;
+
+- The four key components of Value for Money are often summarised as the "4 Es":
+
+  - **Economy:** Procuring inputs and resources at the lowest cost without compromising quality. This involves careful planning and market research to ensure that purchases are made at competitive prices.
+
+  - **Efficiency:** Maximising outputs from given inputs. This focuses on how well resources are utilised to produce the desired outcomes, emphasising productivity and cost-effectiveness.
+
+  - **Effectiveness:** Achieving the intended outcomes and objectives. This component assesses whether the policy or project delivers the expected results and meets its goals.
+
+  - **Equity:** Ensuring fair distribution of benefits across different groups in society. This involves considering social justice and inclusivity in the allocation of resources and outcomes.
+
+--
+
+- VfM evidence should integrate the economic case (CBA/CEA/MCDA), the financial case (affordability), the commercial case (procurement and risk allocation), and the management case (deliverability), recognising that quantified metrics coexist with important un‑monetised factors.
+
+---
+# VfM Methods and Metrics in Appraisal and Evaluation
+&lt;div style= "font-size: 25px;"&gt;
+
+--
+
+- Cost–Benefit Analysis monetises social costs and benefits to derive Net Present Social Value and Benefit–Cost Ratios; switching values and scenario tests reveal robustness and clarify which assumptions most influence the VfM ranking of options.
+
+--
+
+- Where monetisation is limited or objectives are multi‑dimensional, Cost‑Effectiveness Analysis and Multi‑Criteria Analysis support transparent trade‑offs. Distributional analysis can apply equity weights or present disaggregated impacts for regions and groups alongside aggregate metrics.
+
+--
+
+- Evaluation evidence should update parameters used in future appraisals—unit costs, behavioural elasticities, deadweight, displacement—and test whether expected benefits materialised, thereby closing the ROAMEF loop and improving VfM judgements over time.
+
+--
+
+- Sensitivity and scenario analysis should explore uncertainty around key assumptions, while risk registers and real-options thinking can inform adaptive management strategies to protect VfM during implementation.
+
+---
+# Open Policy Analysis (OPA)
+&lt;div style= "font-size: 26px;"&gt;
+
+--
+
+- Open Policy Analysis (OPA) is an approach to public policy-making that emphasises transparency, accessibility, and public engagement throughout the policy analysis process.
+
+--
+
+- The approach makes the materials of policy analysis—data, code, decisions, and narrative—openly available wherever legally and ethically possible, enabling scrutiny, replication, reuse, and improvement, and thereby strengthening democratic accountability and policy learning.
+
+--
+
+- OPA seeks to build trust in government by demonstrating that policy decisions are evidence-based, rigorously analysed, and subject to public oversight.
+
+--
+
+- OPA adapts open‑science practice to policy work: analysts publish computational notebooks and dynamic reports that fully reproduce results; provide sufficient documentation to understand design choices; and release intermediate artefacts so others can extend or audit the analysis.
+
+--
+
+- OPA is not merely a publication style but an operational standard: it requires planning for openness from the outset, including data architecture, identifiers, metadata, and decision logs, so that later evaluation, updates, and external review are straightforward and cost‑effective.
+
+---
+# Why OPA
+&lt;div style= "font-size: 28px;"&gt;
+
+--
+
+- Transparency improves the legitimacy of evidence used in policy advice. When assumptions, data cleaning steps, model choices, and sensitivity tests are visible, decision‑makers and stakeholders can challenge, interpret, and commission better analysis aligned with public value.
+
+--
+
+- Reproducibility reduces errors and rework: automated pipelines ensure that updated data or corrected assumptions re‑run the analysis identically, shrinking ‘spreadsheet risk’, improving quality assurance, and enabling faster turnarounds under political or fiscal time constraints.
+
+--
+
+- Openness accelerates cumulative learning across departments: open repositories, reusable functions, and common data standards allow analysts to build on each other’s work, compare options consistently, and adapt methods across sectors without constantly reinventing the wheel.
+
+--
+
+- Public engagement is enhanced when citizens, academics, and civil society can access the evidence base underpinning policy decisions, fostering trust, informed debate, and collaborative problem-solving.
+
+
+---
+# Core Priciples of OPA
+
+&lt;div style= "font-size: 28px;"&gt;
+
+--
+
+- **Plan for Openness from the Start:** Design data architecture, identifiers, metadata, and decision logs early to facilitate later sharing and replication.
+
+--
+
+- Transparency means publishing data dictionaries, codebooks, analysis plans, decision logs, and readable documentation that explain the purpose, scope, and limitations of the analysis, including clear statements about uncertainty, sensitivity, and any material constraints.
+
+--
+- Reproducibility requires fully scripted workflows with seeded randomness, pinned package versions, and deterministic outputs. Others should regenerate every figure and table from raw or suitably anonymised data by executing the documented pipeline without manual steps.
+
+
+--
+
+- Reusability relies on licensing, modular code, and interoperable formats. Well‑structured repositories, tested functions, and machine‑actionable metadata allow other teams to adapt components with minimal friction, increasing the return on public investment in analytical capability.
+
+---
+
+class: inverse center middle
+
+# &lt;p style="font-size:60px; font-weight:bold"&gt;Reproducible stack in R: renv, targets, R-Markdown; project skeleton
+
+
+---
+# Why reproducibility for policy modelling?
+&lt;div style= "font-size: 30px;"&gt;
+
+- Economic policy analysis affects inflation, debt, and welfare, so results must be transparent and repeatable: others should be able to rerun your code and obtain the same numbers.
+
+--
+
+- Reproducible workflows make it easy to update work when new data arrive or assumptions change, instead of editing many disconnected scripts and manually fixing every chart and table.
+
+--
+
+- In institutions like ministries or central banks, reproducible projects become durable assets that new staff can understand, audit, and extend without starting from scratch.
+
+- Reproducibility reduces errors by automating data cleaning, analysis, and reporting steps, shrinking ‘spreadsheet risk’ and improving quality assurance.
+
+---
+# Project-oriented workflow and skeleton
+&lt;div style= "font-size: 30px;"&gt;
+--
+- Use a consistent project structure with folders for data, scripts, outputs, and documentation. This organisation helps collaborators find files quickly and understand the workflow.
+
+--
+
+- Use an RStudio Project for each major policy exercise so that code, data, and outputs live in a single self-contained folder that is easy to share or archive.
+
+--
+
+- Adopt a simple skeleton such as: data_raw, data_clean, R (functions), scripts or pipelines, reports (Rmd), and outputs (figures, tables, model objects), with clear and consistent file names.
+
+--
+
+- Always use relative paths from the project root instead of hard coded C:/ style paths, so the project runs on any machine or server without editing file locations.
+
+
+
+---
+# Key tools for reproducible policy modelling in R
+&lt;div style= "font-size: 30px;"&gt;
+
+- **renv:** Manages R package versions for each project, ensuring that code runs consistently across different machines and over time.
+--
+
+- **targets:** Orchestrates complex data analysis pipelines, automatically tracking dependencies and only rerunning steps that need updating when inputs change.
+
+--
+
+- **R Markdown:** Combines code, narrative, and output in dynamic documents that can be easily updated and shared, supporting transparent communication of methods and results.
+
+
+---
+# renv: Project-specific package management
+&lt;div style= "font-size: 30px;"&gt;
+
+--
+
+- The renv package gives each project its own private package library and a lockfile that records exact package versions, preventing future updates from silently changing past results.
+
+--
+
+- Basic workflow: install renv once, call renv::init() in a new project, develop your analysis normally, then use renv::snapshot() to update the lockfile and renv::restore() to recreate the environment.
+
+--
+
+- Share the renv.lock file in version control; collaborators clone the project, run renv::restore(), and immediately work with the same package versions you used for estimation and reporting.
+
+---
+# targets: pipelines instead of long scripts
+&lt;div style= "font-size: 30px;"&gt;
+
+--
+
+- The targets package turns your analysis into a pipeline of targets, where each target is a named step such as cleaned data, estimated model, diagnostic plots, or policy simulation tables.
+
+--
+
+- You define targets in _targets.R using tar_target(), linking them by dependencies; targets then builds a graph so that only steps affected by code or data changes are recomputed.
+
+--
+
+- Running tar_make() executes the pipeline end to end; later runs are faster and safer, because unchanged steps are skipped and the workflow is documented in a single central file.
+
+---
+# R Markdown: Dynamic reports for transparency
+&lt;div style= "font-size: 30px;"&gt;
+
+--
+
+- R Markdown files combine narrative text, equations, and R code chunks in one document that can knit to PDF, Word, HTML, or slides, using the same underlying analysis code.
+
+--
+
+- Every table and figure can be produced by code inside the document or, better, by reading objects created by the pipeline, reducing copy–paste errors between scripts and reports.
+
+--
+
+- A typical structure: YAML header (title, author, output), markdown sections for theory and interpretation, and code chunks that load data or model results and print cleaned tables or graphics.
+
+---
+# Putting it all together: Example workflow
+&lt;div style= "font-size: 30px;"&gt;
+--
+
+- Start a new R project and run renv::init() to set up package management.
+
+--
+
+- Create a _targets.R file defining your analysis pipeline with tar_target() for each step.
+
+--
+
+- Write R Markdown reports that read from the targets’ outputs to generate tables and figures.
+
+--
+
+- Use tar_make() to run the full analysis and knitr::render() to produce updated reports whenever data or assumptions change.
+
+---
+# Additional best practices for reproducible policy modelling
+&lt;div style= "font-size: 30px;"&gt;
+--
+
+- Use version control (e.g., Git) to track changes to code, data, and reports over time, enabling collaboration and rollback if needed.
+
+--
+
+- Document your code with comments and README files to explain the purpose of scripts, functions, and data sources.
+
+--
+
+- Adopt consistent coding styles and naming conventions to improve readability and maintainability.
+
+--
+
+- Regularly back up your project and consider using cloud storage or repositories like GitHub for sharing and archiving.
+
+--
+
+- Engage in peer review and code audits within your team to catch errors and improve the quality of your analysis.
+
+--
+
+- By following these practices and leveraging tools like renv, targets, and R Markdown, you can create robust, transparent, and reproducible policy modelling projects that stand up to scrutiny and facilitate ongoing learning and improvement.
+
+---
+# Lab Sessions
+&lt;div style= "font-size: 18px;"&gt;
+
+.panelset[
+.panel[.panel-name[L1]
+.pull-left[
+- Open your RStudio and create a new project using the "New Directory" option. Choose "New Project" and name it "PolicyModellingLab1".
+
+
+
+- In the new project, install and load the renv package by running the following commands in the R console:
+
+
+
+- Inside the project folder, create the following folder structure:
+  - data_raw/
+  - data_clean/
+  - R/
+  - reports/
+  - outputs/
+  - README.md
+  ]
+
+.pull-right[
+
+``` r
+dir.create("data_raw")
+dir.create("data_clean")
+dir.create("R")
+dir.create("reports")
+dir.create("outputs")
+file.create("README.md")
+```
+
+]
+]
+
+
+.panel[.panel-name[L2]
+.pull-left[
+
+``` r
+#install.packages("renv")   # once on each machine
+renv::init()
+```
+- This will
+
+  - Create a project-local library (inside renv/).
+  
+  - Create renv.lock, a lockfile that records exact package versions for reproducibility.
+
+- Install required packages inside the project
+
+]
+.pull-right[
+
+``` r
+#install.packages(c("targets", "dplyr", "ggplot2", "readr", "rmarkdown"))
+renv::snapshot()
+```
+
+### Prepare a simple dataset
+
+- **We’ll use the built-in airquality data (For just this activity).**
+]
+]
+.panel[
+.panel-name[L3]
+.pull-left[
+
+``` r
+data("airquality")
+head(airquality)
+```
+]
+.pull-right[
+- Save raw data to .my-coral[data_raw/]
+
+``` r
+write.csv(airquality,
+          file = "data_raw/airquality.csv",
+          row.names = FALSE)
+```
+]
+]
+
+.panel[
+.panel-name[L4]
+.pull-left[
+
+``` r
+# R/01_functions.R
+
+library(dplyr)
+
+# 1. Read raw data ------------------------------------
+read_airquality_raw &lt;- function(path = "data_raw/airquality.csv") {
+  readr::read_csv(path, show_col_types = FALSE)
+}
+
+# 2. Clean data ---------------------------------------
+clean_airquality &lt;- function(df) {
+  df %&gt;%
+    # Drop rows with missing Ozone for simplicity
+    dplyr::filter(!is.na(Ozone)) %&gt;%
+    # Make Month a factor for modelling
+    dplyr::mutate(Month = factor(Month))
+}
+
+# 3. Simple model: Ozone on Temp and Wind -------------
+fit_ozone_model &lt;- function(df) {
+  stats::lm(Ozone ~ Temp + Wind, data = df)
+}
+```
+]
+.pull-right[
+
+``` r
+# _targets.R
+
+library(targets)
+
+# Packages to load automatically for all targets
+tar_option_set(
+  packages = c("dplyr", "readr", "ggplot2")
+)
+
+# Source functions in R/ folder
+lapply(list.files("R", full.names = TRUE), source)
+
+list(
+  # Target 1: read raw data ---------------------------
+  tar_target(
+    air_raw,
+    read_airquality_raw()
+  ),
+
+  # Target 2: clean data ------------------------------
+  tar_target(
+    air_clean,
+    clean_airquality(air_raw)
+  ),
+
+  # Target 3: fit model -------------------------------
+  tar_target(
+    ozone_model,
+    fit_ozone_model(air_clean)
+  ),
+
+  # Target 4: a simple diagnostic plot ----------------
+  tar_target(
+    ozone_plot,
+    {
+      ggplot2::ggplot(air_clean, ggplot2::aes(x = Temp, y = Ozone)) +
+        ggplot2::geom_point() +
+        ggplot2::geom_smooth(method = "lm", se = TRUE)
+    }
+  )
+)
+```
+]
+]
+.panel[
+.panel-name[L5]
+.pull-left[
+Run the pipeline In the Console:
+
+``` r
+library(targets)
+tar_make()
+```
+]
+
+]
+]
+
+
+
+
+    </textarea>
+<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
+<script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
+<script>var slideshow = remark.create({
+  "highlightStyle": "solarized-light",
+  "highlightLanguage": ["r", "css", "yaml"],
+  "highlightLines": true,
+  "countIncrementalSlides": false,
+  "ratio": "16:9",
+  "slideNumberFormat": "<div class=\"slide-number\" style=\"position: absolute; bottom: 1em; right: 2em; font-size: 0.9em; color: #999;\">\n  %current% / %total%\n</div>"
+});
+if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
+  window.dispatchEvent(new Event('resize'));
+});
+(function(d) {
+  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
+  if (!r) return;
+  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
+  d.head.appendChild(s);
+})(document);
+
+(function(d) {
+  var el = d.getElementsByClassName("remark-slides-area");
+  if (!el) return;
+  var slide, slides = slideshow.getSlides(), els = el[0].children;
+  for (var i = 1; i < slides.length; i++) {
+    slide = slides[i];
+    if (slide.properties.continued === "true" || slide.properties.count === "false") {
+      els[i - 1].className += ' has-continuation';
+    }
+  }
+  var s = d.createElement("style");
+  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
+  d.head.appendChild(s);
+})(document);
+// delete the temporary CSS (for displaying all slides initially) when the user
+// starts to view slides
+(function() {
+  var deleted = false;
+  slideshow.on('beforeShowSlide', function(slide) {
+    if (deleted) return;
+    var sheets = document.styleSheets, node;
+    for (var i = 0; i < sheets.length; i++) {
+      node = sheets[i].ownerNode;
+      if (node.dataset["target"] !== "print-only") continue;
+      node.parentNode.removeChild(node);
+    }
+    deleted = true;
+  });
+})();
+// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
+// screen reader (see PR #262)
+(function(d) {
+  let res = {};
+  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
+    const t = tr.querySelector('td:nth-child(2)').innerText;
+    tr.querySelectorAll('td:first-child .key').forEach(key => {
+      const k = key.innerText;
+      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
+    });
+  });
+  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
+})(document);
+(function() {
+  "use strict"
+  // Replace <script> tags in slides area to make them executable
+  var scripts = document.querySelectorAll(
+    '.remark-slides-area .remark-slide-container script'
+  );
+  if (!scripts.length) return;
+  for (var i = 0; i < scripts.length; i++) {
+    var s = document.createElement('script');
+    var code = document.createTextNode(scripts[i].textContent);
+    s.appendChild(code);
+    var scriptAttrs = scripts[i].attributes;
+    for (var j = 0; j < scriptAttrs.length; j++) {
+      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
+    }
+    scripts[i].parentElement.replaceChild(s, scripts[i]);
+  }
+})();
+(function() {
+  var links = document.getElementsByTagName('a');
+  for (var i = 0; i < links.length; i++) {
+    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
+      links[i].target = '_blank';
+    }
+  }
+})();
+// adds .remark-code-has-line-highlighted class to <pre> parent elements
+// of code chunks containing highlighted lines with class .remark-code-line-highlighted
+(function(d) {
+  const hlines = d.querySelectorAll('.remark-code-line-highlighted');
+  const preParents = [];
+  const findPreParent = function(line, p = 0) {
+    if (p > 1) return null; // traverse up no further than grandparent
+    const el = line.parentElement;
+    return el.tagName === "PRE" ? el : findPreParent(el, ++p);
+  };
+
+  for (let line of hlines) {
+    let pre = findPreParent(line);
+    if (pre && !preParents.includes(pre)) preParents.push(pre);
+  }
+  preParents.forEach(p => p.classList.add("remark-code-has-line-highlighted"));
+})(document);</script>
+
+<script>
+slideshow._releaseMath = function(el) {
+  var i, text, code, codes = el.getElementsByTagName('code');
+  for (i = 0; i < codes.length;) {
+    code = codes[i];
+    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
+      text = code.textContent;
+      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
+          /^\$\$(.|\s)+\$\$$/.test(text) ||
+          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
+        code.outerHTML = code.innerHTML;  // remove <code></code>
+        continue;
+      }
+    }
+    i++;
+  }
+};
+slideshow._releaseMath(document);
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+(function () {
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src  = 'https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML';
+  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
+    script.src  = script.src.replace(/^https?:/, '');
+  document.getElementsByTagName('head')[0].appendChild(script);
+})();
+</script>
+  </body>
+</html>
